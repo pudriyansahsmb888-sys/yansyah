@@ -1,0 +1,6 @@
+{
+  "name": "Undangan Digital Pudriyansah & Siti Alawiyah",
+  "description": "Undangan Digital Pernikahan Pudriyansah & Siti Alawiyah dengan fitur RSVP, Musik, Peta Lokasi, Ucapan, dan Petunjuk Deployment Vercel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
