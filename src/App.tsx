@@ -16,6 +16,7 @@ import { DigitalGift } from './components/DigitalGift';
 import { Footer } from './components/Footer';
 import { LinkGeneratorModal } from './components/LinkGeneratorModal';
 import { VercelGuideModal } from './components/VercelGuideModal';
+import { OwnerAuthModal } from './components/OwnerAuthModal';
 import { RomanticBackground } from './components/RomanticBackground';
 
 export default function App() {
@@ -24,19 +25,24 @@ export default function App() {
   const [autoPlayAudio, setAutoPlayAudio] = useState(false);
   const [isLinkGeneratorOpen, setIsLinkGeneratorOpen] = useState(false);
   const [isVercelGuideOpen, setIsVercelGuideOpen] = useState(false);
+  const [isOwnerAuthOpen, setIsOwnerAuthOpen] = useState(false);
   const [isOwner, setIsOwner] = useState(false);
 
   useEffect(() => {
     // Read ?to= and owner query parameters from URL
     const searchParams = new URLSearchParams(window.location.search);
     const toParam = searchParams.get('to');
-    const ownerParam = searchParams.get('owner') || searchParams.get('admin') || searchParams.get('mode');
+    const ownerEmailParam = searchParams.get('email') || searchParams.get('owner');
 
     if (toParam) {
       setGuestName(toParam);
     }
 
-    if (ownerParam === 'true' || ownerParam === '1' || ownerParam === 'owner' || window.location.hash === '#owner') {
+    if (
+      ownerEmailParam === 'pudriyansahsmb888@gmail.com' ||
+      ownerEmailParam === 'pudriyansasmb888@gmail.com' ||
+      window.location.hash === '#owner'
+    ) {
       setIsOwner(true);
       localStorage.setItem('wedding_is_owner', 'true');
     } else if (toParam) {
@@ -50,12 +56,14 @@ export default function App() {
     }
   }, []);
 
-  const handleToggleOwnerMode = () => {
-    setIsOwner((prev) => {
-      const next = !prev;
-      localStorage.setItem('wedding_is_owner', next ? 'true' : 'false');
-      return next;
-    });
+  const handleSuccessOwnerAuth = () => {
+    setIsOwner(true);
+    localStorage.setItem('wedding_is_owner', 'true');
+  };
+
+  const handleLogoutOwner = () => {
+    setIsOwner(false);
+    localStorage.removeItem('wedding_is_owner');
   };
 
   const handleOpenEnvelope = () => {
@@ -78,11 +86,7 @@ export default function App() {
 
       {/* 3. Floating Navigation */}
       {isEnvelopeOpen && (
-        <Navbar
-          isOwner={isOwner}
-          onOpenVercelGuide={() => setIsVercelGuideOpen(true)}
-          onOpenLinkGenerator={() => setIsLinkGeneratorOpen(true)}
-        />
+        <Navbar />
       )}
 
       {/* Main Content Sections */}
@@ -112,7 +116,8 @@ export default function App() {
         isOwner={isOwner}
         onOpenVercelGuide={() => setIsVercelGuideOpen(true)}
         onOpenLinkGenerator={() => setIsLinkGeneratorOpen(true)}
-        onToggleOwnerMode={handleToggleOwnerMode}
+        onRequestOwnerAuth={() => setIsOwnerAuthOpen(true)}
+        onLogoutOwner={handleLogoutOwner}
       />
 
       {/* Link Generator Modal */}
@@ -126,6 +131,14 @@ export default function App() {
         isOpen={isVercelGuideOpen}
         onClose={() => setIsVercelGuideOpen(false)}
       />
+
+      {/* Owner Email Verification Authentication Modal */}
+      <OwnerAuthModal
+        isOpen={isOwnerAuthOpen}
+        onClose={() => setIsOwnerAuthOpen(false)}
+        onSuccess={handleSuccessOwnerAuth}
+      />
     </div>
   );
 }
+
