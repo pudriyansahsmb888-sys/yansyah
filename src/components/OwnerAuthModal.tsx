@@ -69,7 +69,7 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({ isOpen, onClose,
                 Akses Khusus Pemilik
               </h3>
               <p className="text-xs text-[#fdfbf7]/80 font-sans-body leading-relaxed">
-                Fitur pembuat link &amp; panduan deploy hanya dapat diakses oleh Pemilik Undangan (<strong>pudriyansahsmb888@gmail.com</strong>).
+                Fitur pembuat link &amp; panduan deploy terbatas hanya untuk Pemilik Undangan.
               </p>
             </div>
 
@@ -81,13 +81,13 @@ export const OwnerAuthModal: React.FC<OwnerAuthModalProps> = ({ isOpen, onClose,
                   <span>Masukkan Email Pemilik</span>
                 </label>
                 <input
-                  type="email"
+                  type="text"
                   value={emailInput}
                   onChange={(e) => {
                     setEmailInput(e.target.value);
                     setErrorMsg('');
                   }}
-                  placeholder="pudriyansahsmb888@gmail.com"
+                  placeholder="Masukkan Email Pemilik..."
                   className="w-full px-4 py-3 bg-[#051a14] border border-[#d4af37]/40 rounded-xl text-sm text-[#fdfbf7] placeholder-[#fdfbf7]/30 focus:outline-none focus:border-[#e5c158] focus:ring-1 focus:ring-[#e5c158] transition-all"
                   autoFocus
                 />

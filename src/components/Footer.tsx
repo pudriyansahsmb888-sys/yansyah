@@ -94,7 +94,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onRequestOwnerAuth();
                 }}
                 className="ml-1 opacity-20 hover:opacity-100 transition-opacity p-0.5 cursor-pointer text-[#e5c158]"
-                title="Akses Pemilik (pudriyansahsmb888@gmail.com)"
+                title="Akses Pemilik Undangan"
               >
                 <Key className="w-3 h-3" />
               </span>
